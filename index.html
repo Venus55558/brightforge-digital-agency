@@ -1,511 +1,219 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>BrightForge Digital | Professional Website Design for Small Businesses</title>
-
-<meta name="description" content="BrightForge Digital creates modern, mobile-friendly websites for small businesses in the USA. Explore professional web design and AI-powered digital solutions.">
-
-<meta name="keywords" content="professional web design, small business website design, affordable website design, web design for contractors, AI web solutions, USA web design">
-
-<meta name="robots" content="index, follow">
-<meta name="author" content="BrightForge Digital">
-<meta name="theme-color" content="#101114">
-
-<meta property="og:title" content="BrightForge Digital | Websites That Build Business">
-<meta property="og:description" content="Modern websites designed to help your business grow.">
-<meta property="og:type" content="website">
-
-<style>
-:root {
-  --black: #101114;
-  --gold: #DDAA35;
-  --white: #FFFFFF;
-  --gray: #A9ADB7;
-  --card: #191B20;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--black);
-  color: var(--white);
-  line-height: 1.7;
-}
-
-a { text-decoration: none; }
-
-.container {
-  width: 90%;
-  max-width: 1150px;
-  margin: auto;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(16,17,20,.96);
-  border-bottom: 1px solid #292b30;
-}
-
-nav {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.logo span { color: var(--gold); }
-
-.nav-links {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-}
-
-.nav-links a {
-  color: white;
-  font-size: 14px;
-}
-
-.nav-links a:hover { color: var(--gold); }
-
-.btn {
-  display: inline-block;
-  background: var(--gold);
-  color: #111;
-  padding: 13px 23px;
-  border-radius: 5px;
-  font-weight: bold;
-  transition: .2s;
-}
-
-.btn:hover {
-  background: #f0c45f;
-  transform: translateY(-2px);
-}
-
-.hero {
-  padding: 105px 0 95px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, #34302a 0%, #101114 65%);
-}
-
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: clamp(38px, 7vw, 70px);
-  line-height: 1.12;
-  max-width: 900px;
-  margin: 22px auto;
-}
-
-h1 span, h2 span { color: var(--gold); }
-
-.hero p {
-  max-width: 650px;
-  margin: 0 auto 30px;
-  color: var(--gray);
-  font-size: 18px;
-}
-
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.btn-outline {
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  padding: 12px 23px;
-  border-radius: 5px;
-}
-
-section { padding: 85px 0; }
-
-.section-title {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 45px;
-}
-
-.section-title h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.2;
-  margin: 12px 0;
-}
-
-.section-title p {
-  color: var(--gray);
-}
-
-.services-grid, .work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-
-.card {
-  background: var(--card);
-  padding: 30px;
-  border: 1px solid #303137;
-  border-radius: 10px;
-  transition: .25s;
-}
-
-.card:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
-}
-
-.card .symbol {
-  color: var(--gold);
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-.card p { color: var(--gray); }
-
-.why {
-  background: #17191e;
-}
-
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.benefit {
-  padding: 15px;
-  border-left: 3px solid var(--gold);
-  color: #e2e2e2;
-}
-
-.work-card {
-  min-height: 190px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: linear-gradient(145deg, #33302a, #191b20);
-  border: 1px solid #383838;
-  border-radius: 10px;
-  padding: 25px;
-}
-
-.work-card h3 { color: var(--gold); }
-
-.work-card p {
-  color: var(--gray);
-  font-size: 14px;
-}
-
-.steps {
-  max-width: 700px;
-  margin: auto;
-}
-
-.step {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 25px;
-  align-items: flex-start;
-}
-
-.step-number {
-  min-width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #111;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.step p { color: var(--gray); }
-
-.contact {
-  text-align: center;
-  background: linear-gradient(160deg, #28231a, #101114);
-}
-
-.contact h2 {
-  font-size: clamp(30px, 5vw, 46px);
-  margin: 15px 0;
-}
-
-.contact p {
-  color: var(--gray);
-  margin-bottom: 28px;
-}
-
-footer {
-  padding: 35px 0;
-  text-align: center;
-  border-top: 1px solid #303137;
-  color: var(--gray);
-  font-size: 13px;
-}
-
-footer strong { color: var(--gold); }
-
-.whatsapp {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 99;
-  background: #25D366;
-  color: white;
-  padding: 14px 18px;
-  border-radius: 50px;
-  font-weight: bold;
-  box-shadow: 0 4px 20px #0008;
-}
-
-@media (max-width: 650px) {
-  .nav-links { display: none; }
-  .logo { font-size: 17px; }
-  .hero { padding: 75px 0; }
-  section { padding: 65px 0; }
-  .services-grid, .work-grid, .benefits {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>BrightForge Digital | Websites Built to Move Business Forward</title>
+  <meta name="description" content="Strategic, high-performance websites for ambitious small businesses across the United States. Get a clear plan for your next website.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="BrightForge Digital">
+  <meta property="og:title" content="BrightForge Digital | Websites Built to Move Business Forward">
+  <meta property="og:description" content="A stronger website. A sharper first impression. A better way to grow.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b12;--panel:#101725;--panel2:#0d1420;--line:rgba(169,190,220,.15);--text:#f4f7fb;--muted:#a4b0c2;--blue:#70a8ff;--cyan:#72e4ed;--max:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .container{width:min(90%,var(--max));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(8,11,18,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:18px}
+    .brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07101b;font-weight:900;box-shadow:0 0 28px rgba(112,168,255,.3)}
+    .brand span:last-child{color:var(--blue)}
+    .nav-links{display:flex;align-items:center;gap:29px;color:#c0cad8;font-size:13px}
+    .nav-links a:hover{color:white}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:9px;font-weight:700;font-size:13px;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .button-primary{background:linear-gradient(110deg,#8ab8ff,#70e0e9);color:#07101b;box-shadow:0 9px 30px rgba(87,159,237,.2)}
+    .button-primary:hover{transform:translateY(-2px);box-shadow:0 13px 36px rgba(87,159,237,.34)}
+    .button-ghost{border:1px solid var(--line);color:#e7edf7;background:rgba(255,255,255,.025)}
+    .button-ghost:hover{border-color:rgba(112,168,255,.55);transform:translateY(-2px)}
+    .hero{position:relative;padding:100px 0 75px;isolation:isolate}
+    .hero:before{content:"";position:absolute;z-index:-1;width:720px;height:600px;top:-230px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(57,112,190,.22),transparent 68%);pointer-events:none}
+    .hero-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:1px;background:currentColor}
+    h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em}
+    h1{font-size:clamp(44px,6.1vw,76px);line-height:1.05;margin:22px 0}
+    .gradient-text{background:linear-gradient(100deg,#f4f7fb 4%,#8cbaff 55%,#75e4e9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{max-width:560px;color:var(--muted);font-size:17px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .trust-line{display:flex;align-items:center;gap:12px;margin-top:29px;color:#91a0b4;font-size:12px}
+    .trust-dots{display:flex}.trust-dots i{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:4px;box-shadow:0 0 12px rgba(114,228,237,.6)}
+    .visual{position:relative;min-height:440px;display:grid;place-items:center}
+    .orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(121,177,255,.13);border-radius:50%;box-shadow:0 0 100px rgba(70,128,207,.08),inset 0 0 80px rgba(70,128,207,.05)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(121,177,255,.12);border-radius:50%;inset:38px}
+    .orbit:after{inset:80px}
+    .browser{position:relative;width:min(100%,475px);background:#111b2a;border:1px solid rgba(158,191,235,.28);border-radius:15px;overflow:hidden;box-shadow:0 35px 90px rgba(0,0,0,.48),0 0 65px rgba(74,139,224,.12);transform:perspective(1000px) rotateY(-7deg) rotateX(3deg);animation:float 7s ease-in-out infinite}
+    .browser-top{height:39px;background:#182437;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 13px;gap:6px}
+    .browser-top i{width:7px;height:7px;border-radius:50%;background:#63758d}
+    .address{margin:auto;width:42%;height:17px;border-radius:5px;background:#0d1522;border:1px solid rgba(255,255,255,.05)}
+    .demo-site{padding:24px;background:linear-gradient(145deg,#14233a,#101827 70%);min-height:335px}
+    .demo-nav{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#d8e4f7}
+    .demo-logo{font-weight:800;letter-spacing:.1em}.demo-pill{padding:5px 9px;border-radius:20px;background:#83b5ff;color:#07101b;font-weight:800}
+    .demo-content{padding:38px 7px 19px;max-width:290px}
+    .demo-kicker{font-size:8px;color:#83dfe7;letter-spacing:.19em;text-transform:uppercase}
+    .demo-content h3{font-size:29px;line-height:1.08;margin:12px 0}
+    .demo-content p{font-size:9px;color:#aebcd0;max-width:240px}
+    .demo-cta{display:inline-block;margin-top:17px;background:#83b5ff;color:#08111e;font-size:8px;font-weight:800;padding:9px 12px;border-radius:4px}
+    .demo-stats{display:flex;gap:24px;margin-top:28px;border-top:1px solid rgba(255,255,255,.12);padding-top:15px}
+    .demo-stats strong{display:block;font:700 18px Manrope}.demo-stats span{font-size:8px;color:#9aabc1}
+    .float-card{position:absolute;right:-5px;bottom:32px;padding:14px 17px;background:rgba(15,26,42,.92);border:1px solid rgba(129,183,255,.3);border-radius:12px;box-shadow:0 17px 42px #0006;backdrop-filter:blur(12px)}
+    .float-card small{display:block;color:#91a2b9;font-size:9px}.float-card strong{font:700 16px Manrope}.float-card span{color:var(--cyan);font-size:10px;margin-left:5px}
+    .proof-strip{border-block:1px solid var(--line);background:rgba(255,255,255,.018);padding:20px 0}
+    .proof-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;color:#8796aa;font-size:11px}
+    .proof-inner strong{color:#dce6f3;font-size:12px;letter-spacing:.08em}
+    section.content-section{padding:93px 0}
+    .section-head{max-width:690px;margin-bottom:42px}
+    .section-head.center{text-align:center;margin-inline:auto}
+    .section-head h2{font-size:clamp(32px,4.5vw,51px);line-height:1.12;margin:15px 0}
+    .section-head p{color:var(--muted);font-size:15px}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .service{position:relative;padding:28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(19,31,49,.9),rgba(11,17,28,.9));transition:transform .25s,border-color .25s}
+    .service:hover{transform:translateY(-5px);border-color:rgba(112,168,255,.48)}
+    .service-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--cyan);background:rgba(112,168,255,.1);font-size:20px;margin-bottom:21px}
+    .service h3{font-size:20px;margin-bottom:9px}.service p{color:var(--muted);font-size:13px}
+    .service a{display:inline-flex;margin-top:18px;color:var(--blue);font-size:12px;font-weight:700}
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:68px;align-items:center}
+    .feature-panel{padding:30px;border:1px solid var(--line);border-radius:17px;background:radial-gradient(circle at 10% 0,rgba(112,168,255,.14),transparent 55%),#0d1420}
+    .feature-panel h3{font-size:25px;margin:10px 0}
+    .feature-panel p{color:var(--muted);font-size:13px}
+    .feature-list{display:grid;gap:17px;margin-top:25px}
+    .feature{display:flex;gap:13px;align-items:flex-start}.check{color:var(--cyan);font-weight:900}.feature strong{display:block;font-size:13px}.feature span:last-child{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0e1623;transition:transform .25s,border-color .25s}
+    .project:hover{transform:translateY(-4px);border-color:rgba(112,168,255,.45)}
+    .project-preview{height:220px;padding:20px;background:linear-gradient(145deg,#172b45,#0c1421);display:grid;place-items:center;overflow:hidden}
+    .mini-window{width:88%;height:100%;border-radius:8px;background:#f4f6f8;color:#182333;overflow:hidden;box-shadow:0 12px 32px #0007}
+    .mini-bar{height:17px;background:#e6eaf0;display:flex;gap:4px;align-items:center;padding-left:8px}.mini-bar i{width:4px;height:4px;border-radius:50%;background:#99a4b3}
+    .mini-hero{height:calc(100% - 17px);padding:19px 17px;position:relative}
+    .mini-top{font:800 7px Manrope;letter-spacing:.1em;color:#253954}
+    .mini-title{font:800 20px/1.08 Manrope;max-width:190px;margin-top:18px}
+    .mini-copy{font-size:7px;color:#64748b;margin-top:8px;max-width:160px}
+    .mini-button{display:inline-block;background:#1e5ca8;color:white;font-size:6px;font-weight:700;padding:6px 9px;margin-top:12px;border-radius:3px}
+    .mini-shape{position:absolute;right:15px;bottom:18px;width:82px;height:95px;border-radius:40px 40px 7px 7px;background:linear-gradient(140deg,#79b4ef,#1f4c80);opacity:.9}
+    .project-info{padding:19px 21px}.project-info h3{font-size:17px}.project-info p{color:var(--muted);font-size:12px;margin-top:4px}
+    .demo-note{margin-top:19px;color:#8493a7;font-size:11px}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .process-step{padding:23px 19px;border-top:1px solid rgba(112,168,255,.45);background:linear-gradient(180deg,rgba(112,168,255,.07),transparent);border-radius:0 0 12px 12px}
+    .process-step b{font:800 12px Manrope;color:var(--cyan);letter-spacing:.12em}.process-step h3{font-size:18px;margin:15px 0 7px}.process-step p{font-size:12px;color:var(--muted)}
+    .cta{padding:70px 30px;border:1px solid rgba(112,168,255,.26);border-radius:20px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(88,151,237,.2),transparent 65%),#0e1623}
+    .cta h2{font-size:clamp(31px,4vw,48px);line-height:1.12;margin:14px auto;max-width:720px}
+    .cta p{max-width:590px;margin:0 auto 25px;color:var(--muted);font-size:14px}
+    footer{padding:32px 0;border-top:1px solid var(--line);color:#8290a4;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:#e5edf8;font:800 13px Manrope;letter-spacing:.05em}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @keyframes float{0%,100%{transform:perspective(1000px) rotateY(-7deg) rotateX(3deg) translateY(0)}50%{transform:perspective(1000px) rotateY(-7deg) rotateX(3deg) translateY(-10px)}}
+    @media(max-width:850px){.hero-layout,.split{grid-template-columns:1fr}.hero{padding-top:74px}.visual{min-height:405px}.hero-copy{max-width:680px}.split{gap:32px}.process{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.nav{min-height:68px}.nav-links{display:none}.nav>.button{padding:10px 12px;font-size:11px}.brand{font-size:15px}.hero{padding:65px 0 45px}h1{font-size:clamp(41px,12vw,60px)}.hero-copy{font-size:15px}.visual{min-height:330px;margin-top:5px}.orbit{width:290px;height:290px}.browser{transform:none}.demo-site{min-height:265px;padding:18px}.demo-content{padding-top:27px}.demo-content h3{font-size:24px}.float-card{right:-3px;bottom:4px}.proof-inner{justify-content:center;text-align:center}.proof-inner strong{width:100%}section.content-section{padding:69px 0}.services-grid,.work-grid{grid-template-columns:1fr}.project-preview{height:205px}.process{grid-template-columns:1fr 1fr}.cta{padding:52px 20px}.footer-inner{display:grid;text-align:center}.hero-actions .button{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container">
-    <nav>
-      <div class="logo">BRIGHTFORGE <span>DIGITAL</span></div>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#work">Our Work</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <a class="btn" href="#contact">Get a Quote</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="BrightForge Digital home"><span class="brand-mark">B</span><span>BRIGHTFORGE <span>DIGITAL</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#approach">Our approach</a><a href="#work">Concepts</a><a href="#contact">Contact</a>
     </nav>
+    <a class="button button-primary" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-
 <main>
-
-<section class="hero" id="home">
-  <div class="container">
-    <div class="eyebrow">Your Digital Growth Starts Here</div>
-    <h1>WE BUILD WEBSITES THAT BUILD <span>BUSINESS.</span></h1>
-    <p>
-      Modern, professional websites designed to help
-      small businesses stand out, attract customers
-      and grow online.
-    </p>
-    <div class="hero-actions">
-      <a class="btn" href="#contact">GET A FREE QUOTE</a>
-      <a class="btn-outline" href="#services">EXPLORE SERVICES</a>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">What We Do</div>
-      <h2>Digital Solutions Built for <span>Your Business</span></h2>
-      <p>Practical digital services designed around your business goals.</p>
-    </div>
-
-    <div class="services-grid">
-      <article class="card">
-        <div class="symbol">✦</div>
-        <h3>Professional Website Design</h3>
-        <p>Beautiful, responsive websites tailored to your business and your customers.</p>
-      </article>
-
-      <article class="card">
-        <div class="symbol">✧</div>
-        <h3>AI-Powered Web Solutions</h3>
-        <p>Modern digital experiences created with intelligent tools and efficient workflows.</p>
-      </article>
-
-      <article class="card">
-        <div class="symbol">⚙</div>
-        <h3>Website Maintenance</h3>
-        <p>Website updates, technical care and ongoing support to keep your site running smoothly.</p>
-      </article>
-
-      <article class="card">
-        <div class="symbol">↗</div>
-        <h3>Digital Growth Solutions</h3>
-        <p>Helpful digital tools that strengthen your online presence and customer experience.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="why" id="about">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Why BrightForge</div>
-      <h2>Your Business Deserves a <span>Strong Online Presence</span></h2>
-      <p>We believe every business deserves a professional digital presence.</p>
-    </div>
-
-    <div class="benefits">
-      <div class="benefit">✓ Modern and responsive design</div>
-      <div class="benefit">✓ Mobile-friendly experiences</div>
-      <div class="benefit">✓ Personalized solutions</div>
-      <div class="benefit">✓ Clear communication</div>
-      <div class="benefit">✓ SEO-conscious website structure</div>
-      <div class="benefit">✓ Customer-focused design</div>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Our Portfolio</div>
-      <h2>Designed to Make an <span>Impression</span></h2>
-      <p>Explore our website concept demonstrations.</p>
-    </div>
-
-    <div class="work-grid">
-      <article class="work-card">
-        <h3>Home Services Website</h3>
-        <p>Demo concept · Professional service businesses</p>
-      </article>
-
-      <article class="work-card">
-        <h3>Plumbing Website</h3>
-        <p>Demo concept · Plumbing companies</p>
-      </article>
-
-      <article class="work-card">
-        <h3>Electrician Website</h3>
-        <p>Demo concept · Electrical contractors</p>
-      </article>
-
-      <article class="work-card">
-        <h3>HVAC Website</h3>
-        <p>Demo concept · Heating and cooling companies</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Our Process</div>
-      <h2>Simple Steps. <span>Smart Solutions.</span></h2>
-    </div>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">01</div>
-        <div>
-          <h3>Discover</h3>
-          <p>We learn about your business and your goals.</p>
-        </div>
+  <section class="hero" id="home">
+    <div class="container hero-layout">
+      <div class="reveal">
+        <div class="eyebrow">Digital experiences for growing businesses</div>
+        <h1>A better website.<br><span class="gradient-text">A stronger business.</span></h1>
+        <p class="hero-copy">Your website should do more than look good. We create polished, mobile-first digital experiences that help people understand your value and take the next step.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#contact">Let’s talk about your website <span aria-hidden="true">→</span></a><a class="button button-ghost" href="#work">Explore design concepts</a></div>
+        <div class="trust-line"><span class="trust-dots"><i></i><i></i><i></i></span> Thoughtful design · Clear communication · Built around your goals</div>
       </div>
-
-      <div class="step">
-        <div class="step-number">02</div>
-        <div>
-          <h3>Design</h3>
-          <p>We develop a website concept tailored to your brand.</p>
+      <div class="visual reveal" aria-label="Illustrative preview of a professional business website">
+        <div class="orbit"></div>
+        <div class="browser">
+          <div class="browser-top"><i></i><i></i><i></i><div class="address"></div></div>
+          <div class="demo-site">
+            <div class="demo-nav"><span class="demo-logo">NORTHLINE HOME</span><span>ABOUT　 SERVICES　 CONTACT</span><span class="demo-pill">GET A QUOTE</span></div>
+            <div class="demo-content"><div class="demo-kicker">Built around your home</div><h3>Make your next project feel easy.</h3><p>Reliable home services, thoughtful craftsmanship and a team that puts your needs first.</p><span class="demo-cta">BOOK A CONSULTATION ↗</span><div class="demo-stats"><div><strong>01</strong><span>PERSONAL SERVICE</span></div><div><strong>02</strong><span>QUALITY FIRST</span></div><div><strong>03</strong><span>BUILT TO LAST</span></div></div></div>
+          </div>
         </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number">03</div>
-        <div>
-          <h3>Build</h3>
-          <p>We create your website and refine the experience.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number">04</div>
-        <div>
-          <h3>Launch</h3>
-          <p>We prepare your website for publication.</p>
-        </div>
+        <div class="float-card"><small>Designed for real people</small><strong>Clear. Confident. Effective.</strong><span>✦</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+  <div class="proof-strip"><div class="container proof-inner"><strong>BRIGHTFORGE DIGITAL</strong><span>WEBSITE DESIGN</span><span>MOBILE-FIRST EXPERIENCES</span><span>CONVERSION-FOCUSED STRUCTURE</span><span>ONGOING SUPPORT</span></div></div>
 
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="eyebrow">Let's Work Together</div>
-    <h2>Let's Build Something <span>Great.</span></h2>
-    <p>Ready to improve your online presence? Tell us about your project.</p>
+  <section class="content-section" id="services">
+    <div class="container">
+      <div class="section-head center reveal"><div class="eyebrow">What we can build together</div><h2>Digital tools that make<br><span class="gradient-text">a real first impression.</span></h2><p>From your first website to a more capable online presence, every project starts with what your customers need.</p></div>
+      <div class="services-grid">
+        <article class="service reveal"><div class="service-icon">✳</div><h3>Custom Website Design</h3><p>A distinctive, professional website shaped around your brand, your services and the customers you want to reach.</p><a href="#contact">Discuss your website ↗</a></article>
+        <article class="service reveal"><div class="service-icon">⌘</div><h3>Smart Digital Experiences</h3><p>Useful features and streamlined experiences that make it easier for visitors to find information and get in touch.</p><a href="#contact">Explore possibilities ↗</a></article>
+        <article class="service reveal"><div class="service-icon">◈</div><h3>Website Care & Updates</h3><p>Practical updates and ongoing improvements to help keep your website current, clear and working as intended.</p><a href="#contact">Talk about support ↗</a></article>
+        <article class="service reveal"><div class="service-icon">↗</div><h3>Search-Ready Foundations</h3><p>Well-organized pages, meaningful content structure and essential on-page SEO foundations from the start.</p><a href="#contact">Strengthen your presence ↗</a></article>
+      </div>
+    </div>
+  </section>
 
-    <a class="btn"
-       href="https://wa.me/541140962371?text=Hello%20BrightForge%20Digital!%20I%20would%20like%20a%20website%20quote."
-       target="_blank" rel="noopener">
-       CHAT WITH US ON WHATSAPP
-    </a>
-  </div>
-</section>
+  <section class="content-section" id="approach">
+    <div class="container split">
+      <div class="section-head reveal"><div class="eyebrow">The BrightForge approach</div><h2>Good design is only the <span class="gradient-text">beginning.</span></h2><p>A website should make your business easier to understand, easier to trust and easier to contact. That is the thinking behind every decision we make.</p></div>
+      <div class="feature-panel reveal"><div class="eyebrow">What matters in every project</div><h3>Built around your customers.</h3><p>No unnecessary clutter. No confusing journeys. Just a clear experience that puts your business in the right light.</p><div class="feature-list">
+        <div class="feature"><span class="check">✓</span><div><strong>Designed for every screen</strong><span>A considered experience on phones, tablets and desktops.</span></div></div>
+        <div class="feature"><span class="check">✓</span><div><strong>Clear calls to action</strong><span>Help visitors understand what to do next.</span></div></div>
+        <div class="feature"><span class="check">✓</span><div><strong>Your brand, not a template</strong><span>A visual direction tailored to your business and audience.</span></div></div>
+        <div class="feature"><span class="check">✓</span><div><strong>Human communication</strong><span>A straightforward process, with expectations explained clearly.</span></div></div>
+      </div></div>
+    </div>
+  </section>
 
+  <section class="content-section" id="work">
+    <div class="container">
+      <div class="section-head reveal"><div class="eyebrow">Visual direction</div><h2>Ideas made visible.<br><span class="gradient-text">Possibilities made tangible.</span></h2><p>A few illustrative directions for the kinds of businesses we can help present online.</p></div>
+      <div class="work-grid">
+        <article class="project reveal"><div class="project-preview"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-hero"><div class="mini-top">SUMMIT HOME SERVICES</div><div class="mini-title">Make home feel like home.</div><div class="mini-copy">Thoughtful repairs and improvements, from people you can count on.</div><span class="mini-button">REQUEST AN ESTIMATE</span><div class="mini-shape"></div></div></div></div><div class="project-info"><h3>Home Services</h3><p>Trust-first design for local service professionals.</p></div></article>
+        <article class="project reveal"><div class="project-preview" style="background:linear-gradient(145deg,#26332f,#101b1a)"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-hero"><div class="mini-top">CLEARFLOW PLUMBING</div><div class="mini-title">Here when you need us.</div><div class="mini-copy">Professional plumbing solutions with clear, dependable service.</div><span class="mini-button" style="background:#1d6c58">SCHEDULE SERVICE</span><div class="mini-shape" style="background:linear-gradient(140deg,#8ad5bd,#286d5c)"></div></div></div></div><div class="project-info"><h3>Plumbing Company</h3><p>Direct messaging and easy contact for busy customers.</p></div></article>
+        <article class="project reveal"><div class="project-preview" style="background:linear-gradient(145deg,#302a45,#171426)"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-hero"><div class="mini-top">VOLT ELECTRIC CO.</div><div class="mini-title">Powering what matters.</div><div class="mini-copy">Residential and commercial electrical work, done with care.</div><span class="mini-button" style="background:#6848a9">GET IN TOUCH</span><div class="mini-shape" style="background:linear-gradient(140deg,#ae9ae9,#58418d)"></div></div></div></div><div class="project-info"><h3>Electrical Contractor</h3><p>Professional presentation for skilled trade businesses.</p></div></article>
+        <article class="project reveal"><div class="project-preview" style="background:linear-gradient(145deg,#423322,#21180f)"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-hero"><div class="mini-top">EVERGREEN CLIMATE</div><div class="mini-title">Comfort in every season.</div><div class="mini-copy">Heating and cooling solutions for a more comfortable space.</div><span class="mini-button" style="background:#b87536">BOOK A VISIT</span><div class="mini-shape" style="background:linear-gradient(140deg,#edbd83,#a55e2b)"></div></div></div></div><div class="project-info"><h3>HVAC Business</h3><p>Clean, confident design for heating and cooling specialists.</p></div></article>
+      </div>
+      <p class="demo-note">These are illustrative design concepts, not completed client projects or client testimonials.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="section-head center reveal"><div class="eyebrow">A clear process</div><h2>From first conversation<br>to <span class="gradient-text">ready to launch.</span></h2><p>You will know what comes next at every stage.</p></div>
+      <div class="process">
+        <article class="process-step reveal"><b>01 / DISCOVER</b><h3>Understand</h3><p>We learn about your business, audience and goals.</p></article>
+        <article class="process-step reveal"><b>02 / PLAN</b><h3>Shape the vision</h3><p>We agree on the structure, features and visual direction.</p></article>
+        <article class="process-step reveal"><b>03 / CREATE</b><h3>Build & refine</h3><p>We create the experience and review the details together.</p></article>
+        <article class="process-step reveal"><b>04 / LAUNCH</b><h3>Go live</h3><p>We prepare the approved website for publication.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="contact">
+    <div class="container"><div class="cta reveal"><div class="eyebrow">Your next step starts here</div><h2>Let’s make your online presence <span class="gradient-text">work harder.</span></h2><p>Tell us a little about your business and what you want your website to achieve. We’ll start with a conversation about the right next step.</p><a class="button button-primary" href="mailto:hello@brightforgedigital.com?subject=Website%20project%20inquiry">Start a project inquiry ↗</a></div></div>
+  </section>
 </main>
-
-<footer>
-  <div class="container">
-    <strong>BRIGHTFORGE DIGITAL</strong>
-    <p>WE BUILD WEBSITES THAT BUILD BUSINESS.</p>
-    <p>Professional Website Design · AI Web Solutions · Website Maintenance</p>
-    <p>Serving businesses across the United States.</p>
-    <p>© 2026 BrightForge Digital. All rights reserved.</p>
-  </div>
-</footer>
-
-<a class="whatsapp"
-   href="https://wa.me/541140962371?text=Hello%20BrightForge%20Digital!"
-   target="_blank" rel="noopener"
-   aria-label="Contact BrightForge Digital on WhatsApp">
-   WhatsApp
-</a>
-
+<footer><div class="container footer-inner"><div><div class="footer-brand">BRIGHTFORGE DIGITAL</div><div>Thoughtful websites for businesses ready to move forward.</div></div><div>Serving small businesses across the United States.</div><div>© 2026 BrightForge Digital. All rights reserved.</div></div></footer>
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+</script>
 </body>
-  </html>
-  
+</html>
