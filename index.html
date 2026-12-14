@@ -339,6 +339,11 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
 .bf-assistant-welcome{margin-bottom:14px;padding:13px 14px;border:1px solid rgba(244,241,233,.1);border-radius:13px 13px 13px 4px;background:#24262C;color:#F4F1E9;font-size:12px;line-height:1.65}
 .bf-assistant-welcome strong{color:#F0C76E}
 .bf-assistant-question{margin:0 0 11px;color:#F4F1E9;font:700 13px/1.45 Montserrat,sans-serif}
+.bf-assistant-form{display:grid;gap:9px}
+.bf-assistant-input{width:100%;padding:12px 13px;border:1px solid rgba(221,170,53,.3);border-radius:10px;background:#24262C;color:#F4F1E9;font:500 12px Inter,sans-serif;outline:none}
+.bf-assistant-input::placeholder{color:#aaa79f}
+.bf-assistant-input:focus{border-color:#DDAA35;box-shadow:0 0 0 3px rgba(221,170,53,.12)}
+.bf-assistant-form .bf-assistant-wa{width:100%;border:0;cursor:pointer}
 .bf-assistant-options{display:grid;gap:8px}
 .bf-assistant-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 12px;border:1px solid rgba(221,170,53,.23);border-radius:10px;background:linear-gradient(105deg,rgba(221,170,53,.09),rgba(244,241,233,.035));color:#F4F1E9;text-align:left;font:600 11px Inter,sans-serif;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
 .bf-assistant-option:hover{transform:translateX(3px);border-color:#DDAA35;background:linear-gradient(105deg,rgba(221,170,53,.17),rgba(240,120,50,.1))}
@@ -501,35 +506,88 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
     window.open("https://wa.me/541140962371?text=" + encodeURIComponent(message), "_blank", "noopener");
   });
 
-  // Homepage-only quick-response assistant. It guides visitors and hands off to WhatsApp.
+  // Homepage-only lead qualification assistant. Answers are collected locally and handed off to WhatsApp.
   const bfAssistantPanel = document.getElementById("bf-assistant-panel");
   const bfAssistantLaunch = document.getElementById("bf-assistant-launch");
   const bfAssistantClose = document.getElementById("bf-assistant-close");
   const bfAssistantContent = document.getElementById("bf-assistant-content");
-  let bfAssistantNeed = "";
-  let bfAssistantBusiness = "";
+  const bfLead = { name: "", business: "", website: "", need: "" };
+
+  function bfAssistantBackButton(target) {
+    return '<button class="bf-assistant-back" type="button" data-back="' + target + '">← Back</button>';
+  }
+  function bfBindBackButtons() {
+    bfAssistantContent.querySelectorAll("[data-back]").forEach(button => {
+      button.addEventListener("click", () => bfRenderAssistantStep(button.dataset.back));
+    });
+  }
   function bfRenderAssistantStep(step) {
-    if (step === "need") {
-      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">What would you like help with?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-need="A new website">I need a new website <span>›</span></button><button class="bf-assistant-option" data-need="A website redesign">I want to redesign my website <span>›</span></button><button class="bf-assistant-option" data-need="More customer inquiries">I want to attract more customers <span>›</span></button><button class="bf-assistant-option" data-need="Website updates or support">I need updates or ongoing support <span>›</span></button><button class="bf-assistant-option" data-need="General information">I have a different question <span>›</span></button></div>';
-      bfAssistantContent.querySelectorAll("[data-need]").forEach(button => button.addEventListener("click", () => { bfAssistantNeed = button.dataset.need; bfRenderAssistantStep("business"); }));
+    if (step === "name") {
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">First, what is your name?</p><form id="bf-assistant-name-form" class="bf-assistant-form"><input class="bf-assistant-input" id="bf-assistant-name" name="visitorName" type="text" maxlength="70" autocomplete="name" placeholder="Your name" required><button class="bf-assistant-wa" type="submit">Continue <span>›</span></button></form>';
+      document.getElementById("bf-assistant-name-form").addEventListener("submit", event => {
+        event.preventDefault();
+        bfLead.name = document.getElementById("bf-assistant-name").value.trim();
+        if (!bfLead.name) return;
+        bfRenderAssistantStep("business");
+      });
+      document.getElementById("bf-assistant-name").focus();
     } else if (step === "business") {
-      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">What kind of business do you run?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-business="HVAC / Heating & Cooling">HVAC / Heating & Cooling <span>›</span></button><button class="bf-assistant-option" data-business="Plumbing">Plumbing <span>›</span></button><button class="bf-assistant-option" data-business="Electrical Services">Electrical Services <span>›</span></button><button class="bf-assistant-option" data-business="Contracting / Construction">Contracting / Construction <span>›</span></button><button class="bf-assistant-option" data-business="Another type of business">Another type of business <span>›</span></button></div><button class="bf-assistant-back" type="button" id="bf-assistant-back">← Back</button>';
-      bfAssistantContent.querySelectorAll("[data-business]").forEach(button => button.addEventListener("click", () => { bfAssistantBusiness = button.dataset.business; bfRenderAssistantStep("finish"); }));
-      document.getElementById("bf-assistant-back").addEventListener("click", () => bfRenderAssistantStep("need"));
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">What kind of business do you run?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-business="HVAC / Heating & Cooling">HVAC / Heating & Cooling <span>›</span></button><button class="bf-assistant-option" data-business="Plumbing">Plumbing <span>›</span></button><button class="bf-assistant-option" data-business="Electrical Services">Electrical Services <span>›</span></button><button class="bf-assistant-option" data-business="Contracting / Construction">Contracting / Construction <span>›</span></button><button class="bf-assistant-option" data-business="Another type of business">Another type of business <span>›</span></button></div>' + bfAssistantBackButton("name");
+      bfAssistantContent.querySelectorAll("[data-business]").forEach(button => button.addEventListener("click", () => {
+        bfLead.business = button.dataset.business;
+        bfRenderAssistantStep("website");
+      }));
+      bfBindBackButtons();
+    } else if (step === "website") {
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">Do you currently have a website?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-website="Yes, I already have a website">Yes <span>›</span></button><button class="bf-assistant-option" data-website="No, I need a new website">No <span>›</span></button><button class="bf-assistant-option" data-website="I have a website but it needs work">I have one, but it needs work <span>›</span></button></div>' + bfAssistantBackButton("business");
+      bfAssistantContent.querySelectorAll("[data-website]").forEach(button => button.addEventListener("click", () => {
+        bfLead.website = button.dataset.website;
+        bfRenderAssistantStep("need");
+      }));
+      bfBindBackButtons();
+    } else if (step === "need") {
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">What would you like your website to help you achieve?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-need="Build a new professional website">Build a professional website <span>›</span></button><button class="bf-assistant-option" data-need="Redesign and improve an existing website">Redesign my current website <span>›</span></button><button class="bf-assistant-option" data-need="Generate more customer inquiries">Attract more customers <span>›</span></button><button class="bf-assistant-option" data-need="Website updates and ongoing support">Updates and ongoing support <span>›</span></button><button class="bf-assistant-option" data-need="Explore options / not sure yet">I'm not sure yet <span>›</span></button></div>' + bfAssistantBackButton("website");
+      bfAssistantContent.querySelectorAll("[data-need]").forEach(button => button.addEventListener("click", () => {
+        bfLead.need = button.dataset.need;
+        bfRenderAssistantStep("finish");
+      }));
+      bfBindBackButtons();
     } else {
-      const message = "Hi BrightForge Digital! I found you through your website. I’m interested in: " + bfAssistantNeed + ". My business: " + bfAssistantBusiness + ". I’d like to discuss the next steps.";
+      const message = [
+        "Hi BrightForge Digital! I found you through your website.",
+        "",
+        "Name: " + bfLead.name,
+        "Business type: " + bfLead.business,
+        "Current website: " + bfLead.website,
+        "Main goal: " + bfLead.need,
+        "",
+        "I'd like to discuss the next steps for my project."
+      ].join("\n");
       const link = "https://wa.me/541140962371?text=" + encodeURIComponent(message);
-      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">Great — let’s talk about your project.</p><div class="bf-assistant-welcome">Thanks for sharing! Our team can help you explore the best approach for your business. Continue the conversation on WhatsApp and tell us a little more.</div><a class="bf-assistant-wa" href="' + link + '" target="_blank" rel="noopener">Continue on WhatsApp <span>↗</span></a><button class="bf-assistant-back" type="button" id="bf-assistant-restart">Start again</button>';
-      document.getElementById("bf-assistant-restart").addEventListener("click", () => { bfAssistantNeed = ""; bfAssistantBusiness = ""; bfRenderAssistantStep("need"); });
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">Thanks, ' + bfAssistantSafeText(bfLead.name) + '! Your project details are ready.</p><div class="bf-assistant-welcome">We have a better idea of what your business needs. Continue on WhatsApp and our team will help you explore the next step.</div><a class="bf-assistant-wa" href="' + link + '" target="_blank" rel="noopener">Continue on WhatsApp <span>↗</span></a><button class="bf-assistant-back" type="button" id="bf-assistant-restart">Start again</button>';
+      document.getElementById("bf-assistant-restart").addEventListener("click", () => {
+        bfLead.name = ""; bfLead.business = ""; bfLead.website = ""; bfLead.need = "";
+        bfRenderAssistantStep("name");
+      });
     }
+  }
+  function bfAssistantSafeText(value) {
+    return String(value).replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[character]));
   }
   bfAssistantLaunch.addEventListener("click", () => {
     const isOpen = !bfAssistantPanel.hidden;
     bfAssistantPanel.hidden = isOpen;
     bfAssistantLaunch.setAttribute("aria-expanded", String(!isOpen));
-    if (!isOpen && !bfAssistantContent.dataset.started) { bfRenderAssistantStep("need"); bfAssistantContent.dataset.started = "true"; }
+    if (!isOpen && !bfAssistantContent.dataset.started) {
+      bfRenderAssistantStep("name");
+      bfAssistantContent.dataset.started = "true";
+    }
   });
-  bfAssistantClose.addEventListener("click", () => { bfAssistantPanel.hidden = true; bfAssistantLaunch.setAttribute("aria-expanded", "false"); bfAssistantLaunch.focus(); });
+  bfAssistantClose.addEventListener("click", () => {
+    bfAssistantPanel.hidden = true;
+    bfAssistantLaunch.setAttribute("aria-expanded", "false");
+    bfAssistantLaunch.focus();
+  });
 
 </script>
 </body>
