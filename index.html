@@ -321,6 +321,36 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
     .photo-tag{position:absolute;z-index:2;left:18px;bottom:16px;padding:7px 10px;border:1px solid rgba(244,241,233,.38);border-radius:4px;background:rgba(16,17,20,.72);backdrop-filter:blur(8px);color:#f4f1e9;font-size:9px;font-weight:800;letter-spacing:.15em}
     @media(max-width:620px){.project-preview.photo-preview{height:230px}}
 
+  
+/* BRIGHTFORGE HOME-ONLY QUICK RESPONSE ASSISTANT */
+.bf-assistant{position:fixed;left:22px;bottom:22px;z-index:70;font-family:Inter,sans-serif}
+.bf-assistant-launch{display:flex;align-items:center;gap:11px;padding:9px 17px 9px 9px;border:1px solid rgba(244,241,233,.24);border-radius:999px;background:linear-gradient(115deg,#DDAA35 0%,#F4F1E9 48%,#F07832 100%);color:#17191D;box-shadow:0 12px 34px rgba(0,0,0,.38),0 0 28px rgba(221,170,53,.18);font-size:12px;font-weight:800;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.bf-assistant-launch:hover{transform:translateY(-3px);box-shadow:0 17px 42px rgba(0,0,0,.45),0 0 34px rgba(240,120,50,.24)}
+.bf-assistant-symbol{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#17191D;color:#F4F1E9;font-size:19px;box-shadow:inset 0 0 0 1px rgba(244,241,233,.22)}
+.bf-assistant-launch-copy{display:grid;gap:1px;text-align:left}
+.bf-assistant-launch-copy small{font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;opacity:.72}
+.bf-assistant-panel{position:absolute;left:0;bottom:68px;width:min(365px,calc(100vw - 28px));overflow:hidden;border:1px solid rgba(221,170,53,.42);border-radius:19px;background:#17191D;box-shadow:0 25px 75px rgba(0,0,0,.58),0 0 42px rgba(221,170,53,.12);transform-origin:bottom left;animation:bf-chat-in .24s ease-out}
+.bf-assistant-panel[hidden]{display:none}
+.bf-assistant-head{display:flex;align-items:center;gap:11px;padding:17px 17px 15px;background:linear-gradient(112deg,#DDAA35 0%,#F4F1E9 56%,#F07832 100%);color:#17191D}
+.bf-assistant-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#17191D;color:#F4F1E9;font-size:20px;box-shadow:0 5px 15px #0003}
+.bf-assistant-head-copy{flex:1;min-width:0}.bf-assistant-head-copy strong{display:block;font:800 14px Montserrat,sans-serif;letter-spacing:-.02em}.bf-assistant-head-copy span{display:block;margin-top:2px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.bf-assistant-close{width:32px;height:32px;border:1px solid rgba(23,25,29,.2);border-radius:50%;background:rgba(255,255,255,.25);color:#17191D;font-size:19px;cursor:pointer}
+.bf-assistant-body{padding:17px;background:radial-gradient(ellipse at 100% 0,rgba(240,120,50,.08),transparent 48%),#17191D}
+.bf-assistant-welcome{margin-bottom:14px;padding:13px 14px;border:1px solid rgba(244,241,233,.1);border-radius:13px 13px 13px 4px;background:#24262C;color:#F4F1E9;font-size:12px;line-height:1.65}
+.bf-assistant-welcome strong{color:#F0C76E}
+.bf-assistant-question{margin:0 0 11px;color:#F4F1E9;font:700 13px/1.45 Montserrat,sans-serif}
+.bf-assistant-options{display:grid;gap:8px}
+.bf-assistant-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 12px;border:1px solid rgba(221,170,53,.23);border-radius:10px;background:linear-gradient(105deg,rgba(221,170,53,.09),rgba(244,241,233,.035));color:#F4F1E9;text-align:left;font:600 11px Inter,sans-serif;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.bf-assistant-option:hover{transform:translateX(3px);border-color:#DDAA35;background:linear-gradient(105deg,rgba(221,170,53,.17),rgba(240,120,50,.1))}
+.bf-assistant-option span:last-child{color:#F07832;font-size:16px}
+.bf-assistant-status{margin-top:13px;color:#aaa79f;font-size:9px;text-align:center;letter-spacing:.04em}
+.bf-assistant-back{margin-top:12px;border:0;background:none;color:#E8BD62;font-size:10px;text-decoration:underline;cursor:pointer}
+.bf-assistant-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding:12px;border-radius:10px;background:linear-gradient(110deg,#DDAA35,#F4F1E9 62%,#F07832);color:#17191D;font-size:11px;font-weight:900;text-align:center;box-shadow:0 8px 20px rgba(221,170,53,.13)}
+.bf-assistant-wa:hover{filter:brightness(1.06)}
+@keyframes bf-chat-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:620px){.bf-assistant{left:12px;bottom:13px}.bf-assistant-panel{bottom:65px;width:min(350px,calc(100vw - 24px))}.bf-assistant-launch{padding-right:13px}.bf-assistant-launch-copy{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bf-assistant-panel{animation:none}.bf-assistant-launch,.bf-assistant-option{transition:none}}
+
   </style>
 </head>
 <body>
@@ -425,6 +455,26 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
   </section>
 </main>
 <footer><div class="container footer-inner"><div><div class="footer-brand">BRIGHTFORGE DIGITAL</div><div>WE BUILD YOUR DIGITAL FUTURE.</div></div><div>Serving small businesses across the United States.</div><div>© 2026 BrightForge Digital. All rights reserved.</div></div></footer>
+
+<div class="bf-assistant" id="bf-assistant">
+  <section class="bf-assistant-panel" id="bf-assistant-panel" role="dialog" aria-label="BrightForge quick response assistant" aria-modal="false" hidden>
+    <div class="bf-assistant-head">
+      <div class="bf-assistant-avatar" aria-hidden="true">✦</div>
+      <div class="bf-assistant-head-copy"><strong>BrightForge Assistant</strong><span>YOUR DIGITAL GROWTH STARTS HERE</span></div>
+      <button class="bf-assistant-close" id="bf-assistant-close" type="button" aria-label="Close assistant">×</button>
+    </div>
+    <div class="bf-assistant-body">
+      <div class="bf-assistant-welcome"><strong>Welcome to BrightForge Digital!</strong><br>Tell us a little about what your business needs. We’ll help you find the right next step.</div>
+      <div id="bf-assistant-content" aria-live="polite"></div>
+      <div class="bf-assistant-status">Quick answers · Personal follow-up via WhatsApp</div>
+    </div>
+  </section>
+  <button class="bf-assistant-launch" id="bf-assistant-launch" type="button" aria-expanded="false" aria-controls="bf-assistant-panel">
+    <span class="bf-assistant-symbol" aria-hidden="true">✦</span>
+    <span class="bf-assistant-launch-copy"><small>Need a website?</small>Chat with us</span>
+  </button>
+</div>
+
 <script>
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -450,6 +500,37 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
     ].join("\n");
     window.open("https://wa.me/541140962371?text=" + encodeURIComponent(message), "_blank", "noopener");
   });
+
+  // Homepage-only quick-response assistant. It guides visitors and hands off to WhatsApp.
+  const bfAssistantPanel = document.getElementById("bf-assistant-panel");
+  const bfAssistantLaunch = document.getElementById("bf-assistant-launch");
+  const bfAssistantClose = document.getElementById("bf-assistant-close");
+  const bfAssistantContent = document.getElementById("bf-assistant-content");
+  let bfAssistantNeed = "";
+  let bfAssistantBusiness = "";
+  function bfRenderAssistantStep(step) {
+    if (step === "need") {
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">What would you like help with?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-need="A new website">I need a new website <span>›</span></button><button class="bf-assistant-option" data-need="A website redesign">I want to redesign my website <span>›</span></button><button class="bf-assistant-option" data-need="More customer inquiries">I want to attract more customers <span>›</span></button><button class="bf-assistant-option" data-need="Website updates or support">I need updates or ongoing support <span>›</span></button><button class="bf-assistant-option" data-need="General information">I have a different question <span>›</span></button></div>';
+      bfAssistantContent.querySelectorAll("[data-need]").forEach(button => button.addEventListener("click", () => { bfAssistantNeed = button.dataset.need; bfRenderAssistantStep("business"); }));
+    } else if (step === "business") {
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">What kind of business do you run?</p><div class="bf-assistant-options"><button class="bf-assistant-option" data-business="HVAC / Heating & Cooling">HVAC / Heating & Cooling <span>›</span></button><button class="bf-assistant-option" data-business="Plumbing">Plumbing <span>›</span></button><button class="bf-assistant-option" data-business="Electrical Services">Electrical Services <span>›</span></button><button class="bf-assistant-option" data-business="Contracting / Construction">Contracting / Construction <span>›</span></button><button class="bf-assistant-option" data-business="Another type of business">Another type of business <span>›</span></button></div><button class="bf-assistant-back" type="button" id="bf-assistant-back">← Back</button>';
+      bfAssistantContent.querySelectorAll("[data-business]").forEach(button => button.addEventListener("click", () => { bfAssistantBusiness = button.dataset.business; bfRenderAssistantStep("finish"); }));
+      document.getElementById("bf-assistant-back").addEventListener("click", () => bfRenderAssistantStep("need"));
+    } else {
+      const message = "Hi BrightForge Digital! I found you through your website. I’m interested in: " + bfAssistantNeed + ". My business: " + bfAssistantBusiness + ". I’d like to discuss the next steps.";
+      const link = "https://wa.me/541140962371?text=" + encodeURIComponent(message);
+      bfAssistantContent.innerHTML = '<p class="bf-assistant-question">Great — let’s talk about your project.</p><div class="bf-assistant-welcome">Thanks for sharing! Our team can help you explore the best approach for your business. Continue the conversation on WhatsApp and tell us a little more.</div><a class="bf-assistant-wa" href="' + link + '" target="_blank" rel="noopener">Continue on WhatsApp <span>↗</span></a><button class="bf-assistant-back" type="button" id="bf-assistant-restart">Start again</button>';
+      document.getElementById("bf-assistant-restart").addEventListener("click", () => { bfAssistantNeed = ""; bfAssistantBusiness = ""; bfRenderAssistantStep("need"); });
+    }
+  }
+  bfAssistantLaunch.addEventListener("click", () => {
+    const isOpen = !bfAssistantPanel.hidden;
+    bfAssistantPanel.hidden = isOpen;
+    bfAssistantLaunch.setAttribute("aria-expanded", String(!isOpen));
+    if (!isOpen && !bfAssistantContent.dataset.started) { bfRenderAssistantStep("need"); bfAssistantContent.dataset.started = "true"; }
+  });
+  bfAssistantClose.addEventListener("click", () => { bfAssistantPanel.hidden = true; bfAssistantLaunch.setAttribute("aria-expanded", "false"); bfAssistantLaunch.focus(); });
+
 </script>
 </body>
 </html>
