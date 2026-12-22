@@ -158,6 +158,32 @@ body{overflow-x:hidden}
  .card:after{display:none}
 }
 
+
+/* BrightForge: subtle floating gold-dust atmosphere */
+body:after{
+  content:"";
+  position:fixed;
+  inset:-18px;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.48;
+  background-image:
+    radial-gradient(circle,rgba(255,211,112,.78) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(221,170,53,.62) 0 .8px,transparent 1.7px),
+    radial-gradient(circle,rgba(255,226,160,.48) 0 1.2px,transparent 2px),
+    radial-gradient(circle,rgba(221,170,53,.42) 0 .7px,transparent 1.6px);
+  background-size:190px 230px,270px 310px,340px 390px,420px 460px;
+  background-position:18px 24px,110px 80px,45px 170px,210px 35px;
+  animation:bfGoldDustDrift 38s ease-in-out infinite alternate;
+}
+@keyframes bfGoldDustDrift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-12px,-24px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  body:after{animation:none}
+}
+
 </style>
 <link rel="preconnect" href="https://images.squarespace-cdn.com" crossorigin>
   <!-- Google tag (gtag.js) -->
