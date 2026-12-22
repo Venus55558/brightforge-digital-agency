@@ -163,6 +163,26 @@
     .faq-item p{color:var(--muted);font-size:13px;padding:0 0 20px;max-width:780px}
 
     .contact-form{max-width:760px;margin:30px auto 0;text-align:left}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.contact-form label{display:grid;gap:7px;color:#F4F1E9;font-size:12px;font-weight:700}.contact-form input,.contact-form select,.contact-form textarea{width:100%;border:1px solid rgba(221,170,53,.24);border-radius:8px;background:#17181c;color:#F4F1E9;padding:13px 14px;font:400 13px Inter,sans-serif;outline:none}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#DDAA35;box-shadow:0 0 0 3px rgba(221,170,53,.10)}.contact-form input::placeholder,.contact-form textarea::placeholder{color:#89877f}.contact-form select option{background:#17181c;color:#F4F1E9}.form-full{grid-column:1/-1}.contact-form textarea{resize:vertical}.form-submit{border:0;cursor:pointer;margin-top:20px}.form-note{display:block;color:#b8b5ad;font-size:10px;margin-top:10px;text-align:center}
+
+    /* BRIGHTFORGE VOICE GEM */
+    .bf-voice-launch{position:fixed;left:22px;bottom:22px;z-index:61;width:68px;height:68px;border:1px solid rgba(244,241,233,.7);border-radius:22px;cursor:pointer;color:#101114;background:radial-gradient(circle at 32% 20%,#fff8d9 0%,#f4d77d 18%,#DDAA35 48%,#8d5c12 100%);box-shadow:0 0 18px rgba(221,170,53,.48),inset 0 2px 5px #fff9, inset 0 -5px 12px #5c390b;display:grid;place-items:center;transform:rotate(-5deg);transition:transform .25s,box-shadow .25s}
+    .bf-voice-launch:hover{transform:rotate(0) scale(1.07);box-shadow:0 0 30px rgba(221,170,53,.7),inset 0 2px 5px #fff9}
+    .bf-voice-b{font:800 48px/1 Georgia,serif;letter-spacing:-.12em;padding-right:5px;text-shadow:0 1px 0 #fff,0 3px 5px #5a390b,0 0 12px #fff8}
+    .bf-voice-mic{position:absolute;right:7px;bottom:7px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#17181c;color:#f4d77d;border:1px solid #f8e6ad;font-size:13px;box-shadow:0 0 10px #fff7}
+    .bf-voice-panel{position:fixed;left:22px;bottom:104px;z-index:62;width:min(350px,calc(100vw - 32px));padding:20px;border:1px solid rgba(221,170,53,.48);border-radius:18px;background:linear-gradient(145deg,#292C33,#101114 78%);box-shadow:0 22px 70px #000b,0 0 35px rgba(221,170,53,.14);color:#F4F1E9}
+    .bf-voice-panel[hidden]{display:none}
+    .bf-voice-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .bf-voice-head strong{font:700 14px Montserrat,sans-serif;letter-spacing:.02em}
+    .bf-voice-close{border:0;background:transparent;color:#F4F1E9;font-size:25px;cursor:pointer}
+    .bf-voice-desc,.bf-voice-status{color:#b8b5ad;font-size:12px}
+    .bf-voice-controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 12px}
+    .bf-voice-controls button{border:1px solid rgba(221,170,53,.35);border-radius:9px;padding:10px 13px;background:#202126;color:#F4F1E9;font-weight:700;font-size:12px;cursor:pointer}
+    .bf-voice-controls button.primary{background:linear-gradient(110deg,#DDAA35,#F4F1E9);color:#101114;border:0}
+    .bf-voice-controls button:disabled{opacity:.4;cursor:not-allowed}
+    .bf-voice-player{width:100%;margin:8px 0;accent-color:#DDAA35}
+    .bf-voice-consent{display:flex;gap:8px;align-items:flex-start;color:#b8b5ad;font-size:10px;line-height:1.45;margin-top:12px}
+    .bf-voice-consent input{margin-top:2px;accent-color:#DDAA35}
+    @media(max-width:620px){.bf-voice-launch{left:13px;bottom:13px;width:60px;height:60px;border-radius:19px}.bf-voice-b{font-size:43px}.bf-voice-panel{left:13px;bottom:84px}}
     .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#20c878;color:#062014;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(32,200,120,.25)}.whatsapp-icon{font-size:19px;line-height:1}\n    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
     @keyframes float{0%,100%{transform:perspective(1000px) rotateY(-7deg) rotateX(3deg) translateY(0)}50%{transform:perspective(1000px) rotateY(-7deg) rotateX(3deg) translateY(-10px)}}
     @media(max-width:850px){.hero-layout,.split{grid-template-columns:1fr}.hero{padding-top:74px}.visual{min-height:405px}.hero-copy{max-width:680px}.split{gap:32px}.process{grid-template-columns:repeat(2,1fr)}}
@@ -520,6 +540,25 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
 </main>
 <footer><div class="container footer-inner"><div><div class="footer-brand">BRIGHTFORGE DIGITAL</div><div>WE BUILD YOUR DIGITAL FUTURE.</div></div><div>Serving small businesses across the United States.</div><div>© 2026 BrightForge Digital. All rights reserved.</div></div></footer>
 
+
+<button class="bf-voice-launch" id="bf-voice-launch" type="button" aria-label="Record a voice message for BrightForge" aria-expanded="false" aria-controls="bf-voice-panel">
+  <span class="bf-voice-b" aria-hidden="true">B</span><span class="bf-voice-mic" aria-hidden="true">🎙</span>
+</button>
+<section class="bf-voice-panel" id="bf-voice-panel" role="dialog" aria-label="Voice message recorder" hidden>
+  <div class="bf-voice-head"><strong>Tell us about your project</strong><button class="bf-voice-close" id="bf-voice-close" type="button" aria-label="Close">×</button></div>
+  <p class="bf-voice-desc">Record a short voice message. You can listen before sharing it through WhatsApp.</p>
+  <div class="bf-voice-controls">
+    <button class="primary" id="bf-voice-start" type="button">● Start recording</button>
+    <button id="bf-voice-stop" type="button" disabled>■ Stop</button>
+    <button id="bf-voice-reset" type="button" disabled>Record again</button>
+  </div>
+  <audio class="bf-voice-player" id="bf-voice-player" controls hidden></audio>
+  <p class="bf-voice-status" id="bf-voice-status" role="status" aria-live="polite">Microphone access is requested only when you start recording.</p>
+  <label class="bf-voice-consent"><input id="bf-voice-consent" type="checkbox"><span>I agree to share this voice recording with BrightForge Digital through WhatsApp.</span></label>
+  <div class="bf-voice-controls"><button class="primary" id="bf-voice-send" type="button" disabled>Share audio on WhatsApp ↗</button></div>
+  <p class="bf-voice-desc">Your recording is not uploaded to our website. Your device will open its share options; choose WhatsApp and send the audio.</p>
+</section>
+
 <div class="bf-assistant" id="bf-assistant">
   <section class="bf-assistant-panel" id="bf-assistant-panel" role="dialog" aria-label="BrightForge quick response assistant" aria-modal="false" hidden>
     <div class="bf-assistant-head">
@@ -646,6 +685,114 @@ footer{background:#0b0c0e;border-top-color:rgba(221,170,53,.2);padding:39px 0}
     bfAssistantPanel.hidden = true;
     bfAssistantLaunch.setAttribute("aria-expanded", "false");
     bfAssistantLaunch.focus();
+  });
+
+
+  // Homepage voice recorder: shares the recorded audio through the device share sheet.
+  const bfVoiceLaunch = document.getElementById("bf-voice-launch");
+  const bfVoicePanel = document.getElementById("bf-voice-panel");
+  const bfVoiceClose = document.getElementById("bf-voice-close");
+  const bfVoiceStart = document.getElementById("bf-voice-start");
+  const bfVoiceStop = document.getElementById("bf-voice-stop");
+  const bfVoiceReset = document.getElementById("bf-voice-reset");
+  const bfVoiceSend = document.getElementById("bf-voice-send");
+  const bfVoicePlayer = document.getElementById("bf-voice-player");
+  const bfVoiceStatus = document.getElementById("bf-voice-status");
+  const bfVoiceConsent = document.getElementById("bf-voice-consent");
+  let bfRecorder = null;
+  let bfStream = null;
+  let bfChunks = [];
+  let bfAudioBlob = null;
+  let bfAudioUrl = null;
+
+  function bfVoiceClearRecording() {
+    if (bfAudioUrl) URL.revokeObjectURL(bfAudioUrl);
+    bfAudioUrl = null;
+    bfAudioBlob = null;
+    bfChunks = [];
+    bfVoicePlayer.pause();
+    bfVoicePlayer.removeAttribute("src");
+    bfVoicePlayer.hidden = true;
+    bfVoiceSend.disabled = true;
+    bfVoiceReset.disabled = true;
+    bfVoiceConsent.checked = false;
+  }
+  bfVoiceLaunch.addEventListener("click", () => {
+    const opening = bfVoicePanel.hidden;
+    bfVoicePanel.hidden = !opening;
+    bfVoiceLaunch.setAttribute("aria-expanded", String(opening));
+  });
+  bfVoiceClose.addEventListener("click", () => {
+    bfVoicePanel.hidden = true;
+    bfVoiceLaunch.setAttribute("aria-expanded", "false");
+  });
+  bfVoiceStart.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      bfVoiceStatus.textContent = "Voice recording is not supported in this browser. Please use the contact form or WhatsApp chat.";
+      return;
+    }
+    try {
+      bfVoiceClearRecording();
+      bfStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = ["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(type => MediaRecorder.isTypeSupported(type));
+      bfRecorder = mimeType ? new MediaRecorder(bfStream, { mimeType }) : new MediaRecorder(bfStream);
+      bfChunks = [];
+      bfRecorder.addEventListener("dataavailable", event => { if (event.data && event.data.size) bfChunks.push(event.data); });
+      bfRecorder.addEventListener("stop", () => {
+        const type = bfRecorder.mimeType || "audio/webm";
+        bfAudioBlob = new Blob(bfChunks, { type });
+        bfAudioUrl = URL.createObjectURL(bfAudioBlob);
+        bfVoicePlayer.src = bfAudioUrl;
+        bfVoicePlayer.hidden = false;
+        bfVoiceReset.disabled = false;
+        bfVoiceSend.disabled = !bfVoiceConsent.checked;
+        bfVoiceStatus.textContent = "Recording ready. Listen to it, agree to share, then choose WhatsApp.";
+        if (bfStream) bfStream.getTracks().forEach(track => track.stop());
+        bfStream = null;
+      });
+      bfRecorder.start();
+      bfVoiceStart.disabled = true;
+      bfVoiceStop.disabled = false;
+      bfVoiceReset.disabled = true;
+      bfVoiceStatus.textContent = "Recording… Tap Stop when you are finished.";
+    } catch (error) {
+      bfVoiceStatus.textContent = error && error.name === "NotAllowedError" ? "Microphone permission was not granted. Allow microphone access in your browser settings and try again." : "We could not start the microphone. Please check your browser permissions and try again.";
+      if (bfStream) bfStream.getTracks().forEach(track => track.stop());
+      bfStream = null;
+    }
+  });
+  bfVoiceStop.addEventListener("click", () => {
+    if (bfRecorder && bfRecorder.state === "recording") {
+      bfRecorder.stop();
+      bfVoiceStart.disabled = false;
+      bfVoiceStop.disabled = true;
+    }
+  });
+  bfVoiceReset.addEventListener("click", () => {
+    bfVoiceClearRecording();
+    bfVoiceStart.disabled = false;
+    bfVoiceStop.disabled = true;
+    bfVoiceStatus.textContent = "Ready to record again.";
+  });
+  bfVoiceConsent.addEventListener("change", () => {
+    bfVoiceSend.disabled = !(bfAudioBlob && bfVoiceConsent.checked);
+  });
+  bfVoiceSend.addEventListener("click", async () => {
+    if (!bfAudioBlob || !bfVoiceConsent.checked) return;
+    const extension = bfAudioBlob.type.includes("mp4") ? "m4a" : "webm";
+    const audioFile = new File([bfAudioBlob], "BrightForge-project-voice-message." + extension, { type: bfAudioBlob.type });
+    const shareText = "Hi BrightForge Digital! I recorded a voice message about my project. The audio is attached.";
+    try {
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [audioFile] })) {
+        await navigator.share({ files: [audioFile], title: "BrightForge project inquiry", text: shareText });
+        bfVoiceStatus.textContent = "Share options opened. Choose WhatsApp and tap Send to deliver your audio.";
+      } else {
+        bfVoiceStatus.textContent = "This browser cannot share audio files directly. You can use the contact form or WhatsApp chat instead.";
+      }
+    } catch (error) {
+      if (error && error.name === "AbortError") bfVoiceStatus.textContent = "Sharing was cancelled. Your recording is still available here.";
+      else bfVoiceStatus.textContent = "Could not open the share options. Please try again or use the WhatsApp chat.";
+    }
   });
 
 </script>
