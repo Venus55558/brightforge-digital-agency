@@ -208,6 +208,32 @@ body:after{
   body:after{animation:none!important;will-change:auto}
 }
 
+
+/* BRIGHTFORGE — refined champagne-gold image detailing */
+.hero-image,.photo-panel,.photo,.project-preview{
+  position:relative;
+  border:1px solid rgba(221,170,53,.48);
+  box-shadow:0 0 0 1px rgba(255,226,160,.08),0 12px 34px rgba(0,0,0,.28),0 0 24px rgba(221,170,53,.10);
+  overflow:hidden;
+}
+.hero-image img,.photo-panel img,.photo img,.project-preview img{
+  filter:saturate(.94) contrast(1.025);
+  transition:transform .7s ease,filter .7s ease;
+}
+.hero-image:hover img,.photo-panel:hover img,.photo:hover img,.project-preview:hover img{
+  filter:saturate(1.04) contrast(1.04);
+}
+.hero-image:after,.photo-panel:after,.photo:after,.project-preview:after{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  border:1px solid rgba(255,211,112,.22);
+  box-shadow:inset 0 0 22px rgba(221,170,53,.09);
+  background:linear-gradient(135deg,rgba(255,226,160,.07),transparent 24%,transparent 76%,rgba(221,170,53,.06));
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image img,.photo-panel img,.photo img,.project-preview img{transition:none}
+}
+
 </style>
 <link rel="preconnect" href="https://images.squarespace-cdn.com" crossorigin>
   <!-- Google tag (gtag.js) -->
