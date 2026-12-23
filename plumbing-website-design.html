@@ -210,6 +210,32 @@ body:after{
   body:after{animation:none!important;will-change:auto}
 }
 
+
+/* BRIGHTFORGE — refined champagne-gold image detailing */
+.hero-image,.photo-panel,.photo,.project-preview{
+  position:relative;
+  border:1px solid rgba(221,170,53,.48);
+  box-shadow:0 0 0 1px rgba(255,226,160,.08),0 12px 34px rgba(0,0,0,.28),0 0 24px rgba(221,170,53,.10);
+  overflow:hidden;
+}
+.hero-image img,.photo-panel img,.photo img,.project-preview img{
+  filter:saturate(.94) contrast(1.025);
+  transition:transform .7s ease,filter .7s ease;
+}
+.hero-image:hover img,.photo-panel:hover img,.photo:hover img,.project-preview:hover img{
+  filter:saturate(1.04) contrast(1.04);
+}
+.hero-image:after,.photo-panel:after,.photo:after,.project-preview:after{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  border:1px solid rgba(255,211,112,.22);
+  box-shadow:inset 0 0 22px rgba(221,170,53,.09);
+  background:linear-gradient(135deg,rgba(255,226,160,.07),transparent 24%,transparent 76%,rgba(221,170,53,.06));
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image img,.photo-panel img,.photo img,.project-preview img{transition:none}
+}
+
 </style>
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <!-- Google tag (gtag.js) -->
@@ -248,7 +274,7 @@ body:after{
 <article class="card"><div class="ico">⌁</div><h3>SEO-ready structure</h3><p>Build on clear page titles, useful headings, descriptive content and a sound technical foundation for search visibility.</p></article>
 </div></div></section>
 <section class="block"><div class="wrap split">
-<div class="photo-panel"><img src="https://workforce.csi.edu/_assets/img/page-section-image/apprenticeships/plumber-under-sink-page-section.jpg" alt="Plumbing and mechanical service professional working on an installation" loading="lazy" decoding="async"><div class="photo-label">Clear information. Confident decisions.</div></div>
+<div class="photo-panel"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=80" alt="Plumbing and mechanical service professional working on an installation" loading="lazy" decoding="async"><div class="photo-label">Clear information. Confident decisions.</div></div>
 <div><div class="eyebrow">More than a good-looking page</div><div class="head"><h2>Turn a quick visit into a <span class="shine">clear next step.</span></h2><p>Your website should answer the questions customers have before they call. We focus on the details that make the experience useful, not just attractive.</p></div>
 <div class="benefits">
 <div class="benefit"><span class="tick">✓</span><div><strong>Explain what you do</strong><p>Present your plumbing services in plain, customer-friendly language.</p></div></div>
@@ -283,7 +309,7 @@ body:after{
 <div class="benefit"><span class="tick">✓</span><div><strong>Evidence that supports trust</strong><p>Use real team and project photos, authentic customer feedback and credentials only when they are available and verified.</p></div></div>
 <div class="benefit"><span class="tick">✓</span><div><strong>Clear next actions</strong><p>Make it obvious how to call, request an estimate, ask a question or arrange service.</p></div></div>
 </div></div>
-<div class="photo-panel"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=80" alt="Skilled home service professional working on a technical installation" loading="lazy" decoding="async"><div class="photo-label">Useful content starts with the customer.</div></div>
+<div class="photo-panel"><img src="https://images.unsplash.com/247emergencyplumbingmidlothian.co.uk/assets/img/generated/bathroom-kitchen.jpg?auto=format&fit=crop&w=1200&q=80" alt="Skilled home service professional working on a technical installation" loading="lazy" decoding="async"><div class="photo-label">Useful content starts with the customer.</div></div>
 </div></section>
 <section class="block" id="project-scope"><div class="wrap">
 <div class="head center"><div class="eyebrow">What shapes the project</div><h2>A website plan that fits <span class="shine">your plumbing company.</span></h2><p>There is no one-size-fits-all website. These are some of the practical details we review before defining the right structure and scope.</p></div>
